@@ -1,0 +1,46 @@
+<!-- templates/user_dashboard.html -->
+{% extends "base.html" %}
+{% block title %}User Dashboard - Quiz Master{% endblock %}
+{% block content %}
+<h2>Welcome, {{ current_user.full_name }}!</h2>
+
+<!-- Quizzes in Card Layout -->
+<h3 class="mt-4">Available Quizzes</h3>
+<div class="row">
+  {% for quiz in quizzes %}
+  <div class="col-md-4">
+    <div class="quiz-card">
+      <h5>Quiz ID: {{ quiz.id }}</h5>
+      <p>Chapter: {{ quiz.chapter.name }}</p>
+      <p>Subject: {{ quiz.chapter.subject.name }}</p>
+      <p>Date: {{ quiz.date_of_quiz.strftime('%Y-%m-%d') if quiz.date_of_quiz else '' }}</p>
+      <p>Duration: {{ quiz.time_duration }}</p>
+      <a href="{{ url_for('user_bp.start_quiz', quiz_id=quiz.id) }}" class="btn btn-custom btn-sm">
+        Start Quiz
+      </a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Scores Table -->
+<h3 class="mt-4">Your Scores</h3>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Quiz ID</th>
+      <th>Score</th>
+      <th>Attempted On</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for score in scores %}
+      <tr>
+        <td>{{ score.quiz_id }}</td>
+        <td>{{ score.total_scored }}</td>
+        <td>{{ score.time_stamp_of_attempt.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

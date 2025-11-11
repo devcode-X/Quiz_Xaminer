@@ -1,0 +1,27 @@
+<!-- templates/chapter_form.html -->
+{% extends "base.html" %}
+{% block title %}Chapter Form - Quiz Master{% endblock %}
+{% block content %}
+<div class="quiz-master-form">
+  <h2>Add Chapter</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Chapter Name</label>
+      <input type="text" name="name" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea name="description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Select Subject</label>
+      <select name="subject_id" class="form-select" required>
+        {% for subject in subjects %}
+          <option value="{{ subject.id }}">{{ subject.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn-custom">Add Chapter</button>
+  </form>
+</div>
+{% endblock %}

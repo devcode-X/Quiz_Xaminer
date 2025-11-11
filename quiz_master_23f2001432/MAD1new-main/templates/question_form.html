@@ -1,0 +1,40 @@
+<!-- templates/question_form.html -->
+{% extends "base.html" %}
+{% block title %}Add Question - Quiz Master{% endblock %}
+{% block content %}
+<div class="quiz-master-form">
+  <h2>Add Question for Quiz ID: {{ quiz.id }}</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Question Statement</label>
+      <textarea
+        name="question_statement"
+        class="form-control"
+        rows="3"
+        required
+      ></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Option 1</label>
+      <input type="text" name="option1" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Option 2</label>
+      <input type="text" name="option2" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Option 3</label>
+      <input type="text" name="option3" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Option 4</label>
+      <input type="text" name="option4" class="form-control" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Correct Option (1-4)</label>
+      <input type="number" name="correct_option" class="form-control" min="1" max="4" required>
+    </div>
+    <button type="submit" class="btn btn-custom">Add Question</button>
+  </form>
+</div>
+{% endblock %}

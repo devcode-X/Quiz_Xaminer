@@ -1,0 +1,180 @@
+
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - QuizXaminer{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<!-- Search Form -->
+<form method="GET" action="{{ url_for('admin_bp.dashboard') }}" class="mb-3">
+  <div class="input-group">
+    <input
+      type="text"
+      name="search"
+      class="form-control"
+      placeholder="Search users, subjects, quizzes..."
+      value="{{ search_query }}"
+    >
+    <button class="btn btn-primary" type="submit">Search</button>
+  </div>
+</form>
+
+<div class="row mb-3">
+  <div class="col">
+    <a href="{{ url_for('admin_bp.add_subject') }}" class="btn btn-custom">Add Subject</a>
+    <a href="{{ url_for('admin_bp.add_chapter') }}" class="btn btn-custom">Add Chapter</a>
+    <a href="{{ url_for('admin_bp.add_quiz') }}" class="btn btn-custom">Add Quiz</a>
+  </div>
+</div>
+
+<!-- Subjects Card -->
+<div class="card mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Subjects</h5>
+  </div>
+  <div class="card-body">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Subject</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for subject in subjects %}
+        <tr>
+          <td>{{ subject.name }}</td>
+          <td>{{ subject.description }}</td>
+          <td>
+            <a href="{{ url_for('admin_bp.edit_subject', subject_id=subject.id) }}" class="btn btn-warning btn-sm">Edit</a>
+            <form action="{{ url_for('admin_bp.delete_subject', subject_id=subject.id) }}" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete subject?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Quizzes Card -->
+<div class="card mb-4">
+  <div class="card-header bg-success text-white">
+    <h5 class="mb-0">Quizzes</h5>
+  </div>
+  <div class="card-body">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Chapter</th>
+          <th>Date</th>
+          <th>Duration</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for quiz in quizzes %}
+        <tr>
+          <td>{{ quiz.id }}</td>
+          <td>{{ quiz.chapter.name }} ({{ quiz.chapter.subject.name }})</td>
+          <td>{{ quiz.date_of_quiz.strftime('%Y-%m-%d') if quiz.date_of_quiz else '' }}</td>
+          <td>{{ quiz.time_duration }}</td>
+          <td>
+            <a href="{{ url_for('admin_bp.add_question', quiz_id=quiz.id) }}" class="btn btn-info btn-sm">Add Question</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Users Table -->
+<div class="card mb-4">
+  <div class="card-header bg-dark text-white">
+    <h5 class="mb-0">Non-Admin Users</h5>
+  </div>
+  <div class="card-body">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Qualification</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.full_name }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.qualification }}</td>
+          <td>
+            <!-- Delete Button (submits a POST form to delete_user) -->
+            <form
+              action="{{ url_for('admin_bp.delete_user', user_id=user.id) }}"
+              method="POST"
+              class="d-inline"
+            >
+              <button
+                type="submit"
+                class="btn btn-danger btn-sm"
+                onclick="return confirm('Delete this user?')"
+              >
+                Delete
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- Summary Chart: Quizzes per Subject -->
+<div class="card mb-4">
+  <div class="card-header bg-info text-white">
+    <h5 class="mb-0">Quizzes per Subject (Summary)</h5>
+  </div>
+  <div class="card-body">
+    <canvas id="subjectChart" width="400" height="200"></canvas>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+var ctx = document.getElementById('subjectChart').getContext('2d');
+var subjectLabels = {{ subject_labels|safe }};
+var quizCounts = {{ quiz_counts|safe }};
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: subjectLabels,
+        datasets: [{
+            label: 'Number of Quizzes',
+            data: quizCounts,
+            backgroundColor: 'rgba(54, 162, 235, 0.6)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+{% endblock %}
+
+
+

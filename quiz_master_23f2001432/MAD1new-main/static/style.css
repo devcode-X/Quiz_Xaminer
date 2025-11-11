@@ -1,0 +1,159 @@
+/* static/style.css */
+
+/* Global Styles & Fonts */
+body {
+  background-color: #f8f9fa;
+  color: #212529;
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header with Background Image */
+.site-header {
+  position: relative;
+  height: 300px;
+  background: url("{{ url_for('static', filename='images/header-bg.jpg') }}") no-repeat center center/cover;
+}
+
+.header-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* dark overlay */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Semi-Transparent Navbar */
+.navbar-semi {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Navigation Bar */
+.navbar-brand {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+/* Custom Container for Forms */
+.quiz-master-form {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+}
+
+/* Tables */
+.table thead {
+  background-color: #e2e3e5;
+}
+.table thead th {
+  color: #495057;
+  font-weight: 600;
+}
+
+/* Cards */
+.quiz-card {
+  border: 1px solid #e2e3e5;
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons */
+.btn-custom {
+  background-color: #0069d9;
+  color: #fff;
+  border-radius: 5px;
+  border: none;
+  transition: background-color 0.3s ease;
+}
+.btn-custom:hover {
+  background-color: #005cbf;
+}
+
+/* Form Controls */
+.form-label {
+  font-weight: 500;
+}
+.form-control, .form-select {
+  border-radius: 6px;
+}
+
+/* Headings */
+h2 {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* Alerts */
+.alert-info {
+  background-color: #d1ecf1;
+  border-color: #bee5eb;
+  color: #0c5460;
+}
+
+/* High Contrast Mode */
+.high-contrast {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+.high-contrast .navbar,
+.high-contrast .site-header,
+.high-contrast .header-overlay {
+  background-color: #000 !important;
+}
+
+.high-contrast a,
+.high-contrast .nav-link {
+  color: #0ff !important;
+}
+
+.high-contrast .quiz-master-form,
+.high-contrast .quiz-card,
+.high-contrast .table,
+.high-contrast .card {
+  background-color: #111 !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+.high-contrast .btn-custom {
+  background-color: #0ff !important;
+  color: #000 !important;
+  border: none !important;
+}
+
+.high-contrast .btn-outline-light {
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+.high-contrast .btn-outline-light:hover {
+  background-color: #fff !important;
+  color: #000 !important;
+}
+
+/* Glassmorphism Login Card */
+.login-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 15px;
+  padding: 2rem;
+}
+
+/* Full viewport height for login page */
+.vh-75 {
+  min-height: 75vh;
+}

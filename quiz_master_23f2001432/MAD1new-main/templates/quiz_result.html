@@ -1,0 +1,17 @@
+<!-- templates/quiz_result.html -->
+{% extends "base.html" %}
+{% block title %}Quiz Results{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 text-center">
+    <h2 class="mb-4">Quiz Completed!</h2>
+    <p>You scored <strong>{{ score }}</strong> out of <strong>{{ total_questions }}</strong>.</p>
+    <div class="mt-3">
+      <!-- Link back to the user's quiz portal -->
+      <a href="{{ url_for('user_bp.quiz_portal') }}" class="btn btn-primary me-2">Back to Dashboard</a>
+      <!-- Link to retake the same quiz -->
+      <a href="{{ url_for('user_bp.start_quiz', quiz_id=quiz.id) }}" class="btn btn-success">Try Again</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

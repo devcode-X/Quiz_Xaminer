@@ -112,6 +112,9 @@ def edit_subject(subject_id):
 @admin_required
 def delete_subject(subject_id):
     subject = Subject.query.get_or_404(subject_id)
+    if subject.chapters:
+        flash("Move or delete all chapters before deleting this subject.")
+        return redirect(url_for('admin_bp.dashboard'))
     db.session.delete(subject)
     db.session.commit()
     flash('Subject deleted successfully!')
